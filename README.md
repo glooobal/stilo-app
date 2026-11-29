@@ -1,10 +1,6 @@
 <div align="center">
 
-<img src="website/assets/hero-phone.webp" alt="Stilo summary screen" width="260" />
-
-# Stilo
-
-A calm investment portfolio and dividend tracker for iOS.
+<img src="docs/images/hero.png" alt="Stilo – track your investments. A calm app for your portfolios, performance and dividends." width="100%" />
 
 [getstilo.app](https://getstilo.app)
 
@@ -14,6 +10,8 @@ A calm investment portfolio and dividend tracker for iOS.
 </div>
 
 ## Features
+
+<img src="docs/images/features.png" alt="Your performance, dividend goal, dividends, comparison with the market and broker import" width="100%" />
 
 - Portfolios: brokerage accounts, polish IKE and IKZE in multiple currencies
 - Comparison with WIG20, S&P 500 and other indices
