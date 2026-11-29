@@ -1,19 +1,30 @@
-# 12payouts
+<div align="center">
 
-Aplikacja iOS do śledzenia portfela inwestycyjnego i dywidend (Expo SDK 58, Expo Router, natywne zakładki z Liquid Glass).
+<img src="website/assets/hero-phone.webp" alt="Stilo summary screen" width="260" />
 
-## Uruchomienie
+# Stilo
 
-```bash
-npm install
-npx expo run:ios      # development build
-npx expo start        # serwer deweloperski
-```
+A calm investment portfolio and dividend tracker for iOS.
 
-## Struktura
+[getstilo.app](https://getstilo.app)
 
-- `src/app/` – trasy Expo Router; każda zakładka ma własny folder z natywnym `Stack` (duży tytuł, przyciski i wyszukiwarka w nagłówku).
-- `src/components/` – komponenty współdzielone.
-- `src/constants/` – stałe (kolory systemowe).
+<a href="https://apps.apple.com/us/app/stilo-%C5%9Bled%C5%BA-swoje-inwestycje/id6840153787"><img src="website/assets/ios.svg" alt="Download on the App Store" height="48" /></a>
+<img src="website/assets/android.png" alt="Get it on Google Play" height="48" />
 
-Katalogi `ios/` i `android/` są generowane (`npx expo prebuild`) i nie są w repozytorium.
+</div>
+
+## Features
+
+- Portfolios: brokerage accounts, polish IKE and IKZE in multiple currencies
+- Comparison with WIG20, S&P 500 and other indices
+- Dividends, upcoming payouts and a dividend goal
+- Import from brokerages files
+- Local-first: no account, data stays on user device
+
+## Stack
+
+React Native · Expo · SQLite
+
+## License
+
+[MIT](LICENSE) © Jakub Górzny
