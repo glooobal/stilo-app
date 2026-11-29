@@ -232,7 +232,7 @@ export default function DividendsScreen() {
               {yearSummary.list.length === 0 ? (
                 <Text style={[styles.note, styles.empty]}>
                   {overview.hasPositions
-                    ? 'Brak dywidend w tym roku. Aplikacja wylicza je sama z Twoich akcji; możesz też dodać je ręcznie lub zaimportować z XTB.'
+                    ? 'Brak dywidend w tym roku. Aplikacja wylicza je sama z Twoich akcji; możesz też dodać je ręcznie lub zaimportować z pliku od brokera.'
                     : 'Dodaj zakup akcji, a aplikacja sama wyliczy dywidendy.'}
                 </Text>
               ) : (

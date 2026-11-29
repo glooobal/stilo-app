@@ -5,9 +5,9 @@
 <a href="https://apps.apple.com/us/app/stilo-%C5%9Bled%C5%BA-swoje-inwestycje/id6840153787"><img src="website/assets/ios.svg" alt="Download on the App Store" width="144" height="48" /></a>
 <!-- <img src="website/assets/android.png" alt="Get it on Google Play" width="162" height="48" /> -->
 
-<img src="docs/images/features.png" alt="Your performance, dividend goal, dividends, comparison with the market and broker import" width="100%" />
-
 ## Features
+
+<img src="docs/images/features.png" alt="Your performance, dividend goal, dividends, comparison with the market and broker import" width="100%" />
 
 - Portfolios: brokerage accounts, polish IKE and IKZE in multiple currencies
 - Comparison with WIG20, S&P 500 and other indices

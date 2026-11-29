@@ -6,7 +6,7 @@ import { defaultDividendTaxRate } from './dividend-tax';
 import { tradeDayEnd } from './fx';
 import { quantityOn } from './positions';
 
-export type DividendSource = 'auto' | 'manual' | 'xtb';
+export type DividendSource = 'auto' | 'manual' | 'xtb' | 'bossa';
 
 /** A dividend received (or worked out by the app), as stored. */
 export type Dividend = {
