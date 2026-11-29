@@ -1,0 +1,5 @@
+_worker
+wrangler.jsonc
+.assetsignore
+.DS_Store
+.wrangler

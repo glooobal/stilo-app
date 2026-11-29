@@ -481,6 +481,30 @@ h3 {
   font-size: 19px;
 }
 
+.final-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.button-outline {
+  display: inline-flex;
+  align-items: center;
+  padding: 13px 24px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--text);
+  font-size: 17px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.15s ease;
+}
+
+.button-outline:hover {
+  background: var(--card);
+}
+
 /* Footer */
 
 footer {
@@ -536,6 +560,19 @@ footer {
   font-weight: 500;
   text-decoration: none;
   opacity: 0.9;
+}
+
+.footer-cols .footer-discord {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.footer-discord img {
+  width: 16px;
+  height: 16px;
+  /* The logo is black; white on the dark footer. */
+  filter: invert(1);
 }
 
 .footer-cols a:hover {
@@ -714,6 +751,217 @@ footer {
   margin-top: 6px;
 }
 
+/* Contact */
+
+.contact-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 32px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+
+.contact-label {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.doc .contact-email {
+  color: var(--text);
+  font-size: clamp(26px, 5vw, 34px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.doc .contact-actions .download {
+  color: #000;
+}
+
+.copy-button {
+  padding: 9px 18px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.doc .copy-button {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.doc .contact-card > p {
+  margin: 4px 0 0;
+  color: var(--muted);
+}
+
+.copy-button:hover {
+  background: var(--card-2);
+}
+
+.contact-form {
+  display: grid;
+  gap: 16px;
+  padding: 32px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+
+.contact-form label {
+  display: grid;
+  gap: 8px;
+}
+
+.contact-form label > span {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.contact-form em {
+  color: var(--muted);
+  font-style: normal;
+  font-weight: 500;
+}
+
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 16px;
+}
+
+.contact-form textarea {
+  resize: vertical;
+  min-height: 140px;
+}
+
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
+  outline: none;
+  border-color: var(--blue);
+}
+
+.form-trap {
+  position: absolute;
+  left: -9999px;
+}
+
+.form-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+.form-footer .download {
+  border: 0;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.form-footer .download:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.doc .form-status {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.doc .form-status[data-kind="success"] {
+  color: var(--green);
+}
+
+.doc .form-status[data-kind="error"] {
+  color: var(--red);
+}
+
+.contact-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.contact-cards .contact-email {
+  font-size: clamp(22px, 3vw, 26px);
+}
+
+.contact-discord {
+  border-color: #5865f2;
+  background: #5865f2;
+}
+
+.contact-discord .contact-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.contact-discord .contact-label img {
+  width: 18px;
+  height: 18px;
+  /* The logo is black; white on the Discord color. */
+  filter: invert(1);
+}
+
+.doc .contact-discord p {
+  margin: 4px 0 0;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.doc .discord-button {
+  display: inline-flex;
+  align-items: center;
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: #fff;
+  color: #5865f2;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.doc .discord-button:hover {
+  opacity: 0.9;
+}
+
+.contact-note {
+  margin-top: 28px !important;
+  color: var(--muted) !important;
+  font-size: 15px;
+}
+
 /* Responsive */
 
 @media (max-width: 900px) {
@@ -742,6 +990,14 @@ footer {
 }
 
 @media (max-width: 640px) {
+  .contact-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-form {
+    padding: 24px;
+  }
+
   .account-card:first-child,
   .account-card:last-child {
     transform: none;

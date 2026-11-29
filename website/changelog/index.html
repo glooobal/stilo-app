@@ -7,7 +7,7 @@
     <meta name="theme-color" content="#161617" />
     <meta name="apple-itunes-app" content="app-id=6840153787" />
     <meta name="description" content="Lista zmian w kolejnych wersjach aplikacji Stilo." />
-    <link rel="canonical" href="https://getstilo.app/co-nowego/" />
+    <link rel="canonical" href="https://getstilo.app/changelog/" />
     <link rel="stylesheet" href="../styles.css" />
   </head>
   <body>
@@ -17,7 +17,7 @@
         <div class="nav-links">
           <a href="../index.html#funkcje">O aplikacji</a>
           <a href="../changelog/index.html">Co nowego?</a>
-          <a href="mailto:hey@getstilo.app">Kontakt</a>
+          <a href="../contact/index.html">Skontaktuj się</a>
         </div>
         <a class="download small" href="https://apps.apple.com/us/app/stilo-%C5%9Bled%C5%BA-swoje-inwestycje/id6840153787">
           <img src="../assets/apple.svg" alt="" />
@@ -69,7 +69,8 @@
             <div>
               <h4>Informacje</h4>
               <a href="../privacy/index.html">Polityka prywatności</a>
-              <a href="mailto:hey@getstilo.app">hey@getstilo.app</a>
+              <a href="../contact/index.html">Kontakt</a>
+              <a class="footer-discord" href="https://discord.gg/dAEKy3tUQE"><img src="../assets/discord.svg" alt="" />Discord</a>
             </div>
           </nav>
         </div>
@@ -80,5 +81,20 @@
       </div>
       <div class="footer-wordmark" aria-hidden="true">Stilo</div>
     </footer>
+    <script src="../assets/lenis.min.js"></script>
+    <script>
+      if (window.Lenis && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        var lenis = new Lenis({ autoRaf: true });
+        document.addEventListener("click", function (event) {
+          var link = event.target.closest('a[href^="#"]');
+          if (!link || link.getAttribute("href").length < 2) return;
+          var target = document.querySelector(link.getAttribute("href"));
+          if (!target) return;
+          event.preventDefault();
+          lenis.scrollTo(target);
+          history.pushState(null, "", link.getAttribute("href"));
+        });
+      }
+    </script>
   </body>
 </html>

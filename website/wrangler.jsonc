@@ -1,0 +1,17 @@
+// Cloudflare Worker for getstilo.app: the static site from this folder plus
+// the contact form. In Workers Builds set the root directory to `website`.
+// The recipient is the secret CONTACT_TO (a verified Email Routing destination).
+{
+  "name": "stilo-app",
+  "main": "_worker/index.js",
+  "compatibility_date": "2026-11-29",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "send_email": [{ "name": "EMAIL" }],
+  "vars": {
+    "CONTACT_FROM": "form@getstilo.app"
+  }
+}

@@ -17,7 +17,7 @@
         <div class="nav-links">
           <a href="../index.html#funkcje">O aplikacji</a>
           <a href="../changelog/index.html">Co nowego?</a>
-          <a href="mailto:hey@getstilo.app">Kontakt</a>
+          <a href="../contact/index.html">Skontaktuj się</a>
         </div>
         <a class="download small" href="https://apps.apple.com/us/app/stilo-%C5%9Bled%C5%BA-swoje-inwestycje/id6840153787">
           <img src="../assets/apple.svg" alt="" />
@@ -53,6 +53,8 @@
         <p>Do statystyk nie trafiają Twoje portfele, transakcje, kwoty ani nazwy walorów. Nie używamy identyfikatora reklamowego (IDFA), nie śledzimy Cię w innych aplikacjach i nie wyświetlamy reklam.</p>
         <p>Podstawą przetwarzania jest nasz prawnie uzasadniony interes – rozwój i poprawa aplikacji. Google może przetwarzać te dane także poza Europejskim Obszarem Gospodarczym, na zasadach przewidzianych w RODO (m.in. standardowe klauzule umowne, EU-US Data Privacy Framework). Statystyki są przechowywane przez okres ustawiony w Firebase, nie dłużej niż 14 miesięcy.</p>
         <p>Możesz w każdej chwili wyłączyć statystyki w Ustawieniach aplikacji („Udostępniaj statystyki użycia”).</p>
+        <h2>Formularz kontaktowy</h2>
+        <p>Jeśli napiszesz do nas przez formularz na stronie getstilo.app, Twój adres e-mail, wybrany temat i treść wiadomości oraz przybliżony kraj, z którego wysłano wiadomość, są przekazywane przez Cloudflare i trafiają do nas jako e-mail. Używamy ich wyłącznie, aby odpowiedzieć na wiadomość, i nie zapisujemy ich w żadnej innej bazie.</p>
         <h2>Usunięcie danych</h2>
         <p>Możesz usunąć pojedyncze operacje i portfele w aplikacji. Usunięcie aplikacji z urządzenia usuwa wszystkie jej dane (poza kopiami zapasowymi zapisanymi przez Ciebie w innym miejscu).</p>
         <h2>Twoje prawa</h2>
@@ -82,7 +84,8 @@
             <div>
               <h4>Informacje</h4>
               <a href="../privacy/index.html">Polityka prywatności</a>
-              <a href="mailto:hey@getstilo.app">hey@getstilo.app</a>
+              <a href="../contact/index.html">Kontakt</a>
+              <a class="footer-discord" href="https://discord.gg/dAEKy3tUQE"><img src="../assets/discord.svg" alt="" />Discord</a>
             </div>
           </nav>
         </div>
@@ -93,5 +96,20 @@
       </div>
       <div class="footer-wordmark" aria-hidden="true">Stilo</div>
     </footer>
+    <script src="../assets/lenis.min.js"></script>
+    <script>
+      if (window.Lenis && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        var lenis = new Lenis({ autoRaf: true });
+        document.addEventListener("click", function (event) {
+          var link = event.target.closest('a[href^="#"]');
+          if (!link || link.getAttribute("href").length < 2) return;
+          var target = document.querySelector(link.getAttribute("href"));
+          if (!target) return;
+          event.preventDefault();
+          lenis.scrollTo(target);
+          history.pushState(null, "", link.getAttribute("href"));
+        });
+      }
+    </script>
   </body>
 </html>

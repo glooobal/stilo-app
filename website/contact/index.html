@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Kontakt – Stilo</title>
+    <meta name="theme-color" content="#161617" />
+    <meta name="apple-itunes-app" content="app-id=6840153787" />
+    <meta name="description" content="Kontakt z twórcą aplikacji Stilo: pytania, zgłoszenia błędów i propozycje funkcji." />
+    <link rel="canonical" href="https://getstilo.app/contact/" />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <div class="navbar-wrap">
+      <nav class="navbar">
+        <a class="brand" href="../index.html">Stilo</a>
+        <div class="nav-links">
+          <a href="../index.html#funkcje">O aplikacji</a>
+          <a href="../changelog/index.html">Co nowego?</a>
+          <a href="../contact/index.html">Skontaktuj się</a>
+        </div>
+        <a class="download small" href="https://apps.apple.com/us/app/stilo-%C5%9Bled%C5%BA-swoje-inwestycje/id6840153787">
+          <img src="../assets/apple.svg" alt="" />
+          Pobierz
+        </a>
+      </nav>
+    </div>
+
+    <main class="doc contact">
+      <div class="wrap">
+        <h1>Kontakt</h1>
+        <p class="updated">Masz pytanie, znalazłeś błąd albo pomysł na nową funkcję? Napisz.</p>
+
+        <form class="contact-form" id="contact-form" novalidate>
+          <label>
+            <span>E-mail</span>
+            <input name="email" type="email" maxlength="200" autocomplete="email" required />
+          </label>
+          <label>
+            <span>Temat</span>
+            <select name="topic">
+              <option value="question">Pytanie</option>
+              <option value="bug">Zgłoszenie błędu</option>
+              <option value="idea">Propozycja funkcji</option>
+            </select>
+          </label>
+          <label>
+            <span>Wiadomość</span>
+            <textarea name="message" rows="6" maxlength="5000" required></textarea>
+          </label>
+          <!-- Hidden from people; bots fill it in. -->
+          <label class="form-trap" aria-hidden="true">
+            Strona <input name="website" type="text" tabindex="-1" autocomplete="off" />
+          </label>
+          <div class="form-footer">
+            <button class="download small" type="submit">Wyślij wiadomość</button>
+            <p class="form-status" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+
+        <div class="contact-cards">
+          <div class="contact-card">
+            <span class="contact-label">E-mail</span>
+            <a class="contact-email" href="mailto:hey@getstilo.app">hey@getstilo.app</a>
+            <p>To jedyny adres e-mail Stilo – nie wysyłaj wiadomości na inne adresy.</p>
+            <div class="contact-actions">
+              <a class="copy-button" href="mailto:hey@getstilo.app">Wyślij wiadomość</a>
+            </div>
+          </div>
+
+          <div class="contact-card contact-discord">
+            <span class="contact-label"><img src="../assets/discord.svg" alt="" />Discord</span>
+            <p>Dołącz do społeczności Stilo – zadawaj pytania, dziel się pomysłami i bądź na bieżąco z nowościami.</p>
+            <div class="contact-actions">
+              <a class="discord-button" href="https://discord.gg/dAEKy3tUQE">Dołącz do Discorda</a>
+            </div>
+          </div>
+        </div>
+
+        <p class="contact-note">
+          Sprawy dotyczące danych osobowych opisuje <a href="../privacy/index.html">polityka prywatności</a>.
+        </p>
+      </div>
+    </main>
+    <script>
+      (function () {
+        var form = document.getElementById("contact-form");
+        var status = form.querySelector(".form-status");
+        var button = form.querySelector("button[type=submit]");
+        var startedAt = Date.now();
+        var show = function (text, kind) {
+          status.textContent = text;
+          status.dataset.kind = kind || "";
+        };
+        form.addEventListener("submit", function (event) {
+          event.preventDefault();
+          var data = Object.fromEntries(new FormData(form));
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email.trim())) {
+            return show("Podaj poprawny adres e-mail, żebyśmy mogli odpowiedzieć.", "error");
+          }
+          if (!data.message.trim()) return show("Napisz wiadomość.", "error");
+          data.startedAt = startedAt;
+          button.disabled = true;
+          show("Wysyłanie…");
+          fetch("/api/contact", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(data),
+          })
+            .then(function (response) {
+              if (!response.ok) throw new Error(String(response.status));
+              form.reset();
+              startedAt = Date.now();
+              show("Dzięki! Wiadomość została wysłana.", "success");
+            })
+            .catch(function () {
+              show("Nie udało się wysłać wiadomości. Napisz na hey@getstilo.app.", "error");
+            })
+            .finally(function () {
+              button.disabled = false;
+            });
+        });
+      })();
+    </script>
+    <footer class="wrap">
+      <div class="footer-card">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <a class="brand" href="../index.html">Stilo</a>
+            <p>Twoja aplikacja do śledzenia inwestycji, wyników i&nbsp;otrzymywanych dywidend.</p>
+            <a class="download small" href="https://apps.apple.com/us/app/stilo-%C5%9Bled%C5%BA-swoje-inwestycje/id6840153787">
+              <img src="../assets/apple.svg" alt="" />
+              Pobierz z App Store
+            </a>
+          </div>
+          <nav class="footer-cols" aria-label="Stopka">
+            <div>
+              <h4>Aplikacja</h4>
+              <a href="../index.html#funkcje">O aplikacji</a>
+              <a href="../index.html#pytania">Pytania</a>
+              <a href="../changelog/index.html">Co nowego?</a>
+            </div>
+            <div>
+              <h4>Informacje</h4>
+              <a href="../privacy/index.html">Polityka prywatności</a>
+              <a href="../contact/index.html">Kontakt</a>
+              <a class="footer-discord" href="https://discord.gg/dAEKy3tUQE"><img src="../assets/discord.svg" alt="" />Discord</a>
+            </div>
+          </nav>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 Jakub Górzny</span>
+          <span>Stilo nie jest doradcą inwestycyjnym.</span>
+        </div>
+      </div>
+      <div class="footer-wordmark" aria-hidden="true">Stilo</div>
+    </footer>
+    <script src="../assets/lenis.min.js"></script>
+    <script>
+      if (window.Lenis && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        var lenis = new Lenis({ autoRaf: true });
+        document.addEventListener("click", function (event) {
+          var link = event.target.closest('a[href^="#"]');
+          if (!link || link.getAttribute("href").length < 2) return;
+          var target = document.querySelector(link.getAttribute("href"));
+          if (!target) return;
+          event.preventDefault();
+          lenis.scrollTo(target);
+          history.pushState(null, "", link.getAttribute("href"));
+        });
+      }
+    </script>
+  </body>
+</html>
