@@ -49,18 +49,21 @@ async function handleContact(request, env) {
   if (!message || message.length > LIMITS.message || email.length > LIMITS.email || !EMAIL_PATTERN.test(email)) {
     return json({ error: 'invalid' }, 400);
   }
-  if (!env.CONTACT_TO || !env.CONTACT_FROM) return json({ error: 'config' }, 500);
+  // Trimmed: a pasted secret easily ends with a space or a new line.
+  const to = (env.CONTACT_TO ?? '').trim();
+  const from = (env.CONTACT_FROM ?? '').trim();
+  if (!to || !from) return json({ error: 'config' }, 500);
 
   const preview = message.replace(/\s+/g, ' ').slice(0, 60);
   const raw = buildMessage({
-    from: { email: env.CONTACT_FROM, name: 'Formularz Stilo' },
-    to: env.CONTACT_TO,
+    from: { email: from, name: 'Formularz Stilo' },
+    to,
     replyTo: email,
     subject: `[Stilo] ${topic}: ${preview}`,
     text: [`Temat: ${topic}`, `Od: ${email}`, `Kraj: ${request.cf?.country ?? '—'}`, '', message].join('\n'),
   });
   try {
-    await env.EMAIL.send(new EmailMessage(env.CONTACT_FROM, env.CONTACT_TO, raw));
+    await env.EMAIL.send(new EmailMessage(from, to, raw));
   } catch (error) {
     const code = error?.code ?? error?.message ?? 'unknown';
     console.error('Contact form email failed', code);
