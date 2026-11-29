@@ -1,13 +1,18 @@
 /**
  * getstilo.app: serves the static site from this folder and handles the
  * contact form (POST /api/contact), which is emailed through Cloudflare
- * Email Routing to the address in the CONTACT_TO secret.
+ * Email Routing to the address in the CONTACT_TO secret (a verified
+ * destination address of Email Routing).
  */
+import { EmailMessage } from 'cloudflare:email';
+
+import { buildMessage } from './mime.js';
 
 const TOPICS = { question: 'Pytanie', bug: 'Błąd', idea: 'Propozycja' };
-const LIMITS = { name: 100, email: 200, message: 5000 };
+const LIMITS = { email: 200, message: 5000 };
 /** Forms sent faster than this are bots. */
 const MIN_FILL_MS = 3000;
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function json(body, status = 200) {
   return new Response(JSON.stringify(body), {
@@ -38,39 +43,28 @@ async function handleContact(request, env) {
     return json({ ok: true });
   }
 
-  const name = field(data, 'name');
   const email = field(data, 'email');
   const message = field(data, 'message');
   const topic = TOPICS[field(data, 'topic')] ?? TOPICS.question;
-  if (
-    !message ||
-    message.length > LIMITS.message ||
-    name.length > LIMITS.name ||
-    email.length > LIMITS.email ||
-    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
-  ) {
+  if (!message || message.length > LIMITS.message || email.length > LIMITS.email || !EMAIL_PATTERN.test(email)) {
     return json({ error: 'invalid' }, 400);
   }
-  if (!env.CONTACT_TO) return json({ error: 'config' }, 500);
+  if (!env.CONTACT_TO || !env.CONTACT_FROM) return json({ error: 'config' }, 500);
 
   const preview = message.replace(/\s+/g, ' ').slice(0, 60);
+  const raw = buildMessage({
+    from: { email: env.CONTACT_FROM, name: 'Formularz Stilo' },
+    to: env.CONTACT_TO,
+    replyTo: email,
+    subject: `[Stilo] ${topic}: ${preview}`,
+    text: [`Temat: ${topic}`, `Od: ${email}`, `Kraj: ${request.cf?.country ?? '—'}`, '', message].join('\n'),
+  });
   try {
-    await env.EMAIL.send({
-      to: env.CONTACT_TO,
-      from: { email: env.CONTACT_FROM, name: 'Formularz Stilo' },
-      replyTo: { email, name: name || email },
-      subject: `[Stilo] ${topic}: ${preview}`,
-      text: [
-        `Temat: ${topic}`,
-        `Od: ${name || '—'} <${email}>`,
-        `Kraj: ${request.cf?.country ?? '—'}`,
-        '',
-        message,
-      ].join('\n'),
-    });
+    await env.EMAIL.send(new EmailMessage(env.CONTACT_FROM, env.CONTACT_TO, raw));
   } catch (error) {
-    console.error('Contact form email failed', error?.code ?? error);
-    return json({ error: 'send' }, 502);
+    const code = error?.code ?? error?.message ?? 'unknown';
+    console.error('Contact form email failed', code);
+    return json({ error: 'send', code: String(code) }, 502);
   }
   return json({ ok: true });
 }
