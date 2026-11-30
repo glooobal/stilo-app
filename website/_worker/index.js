@@ -54,12 +54,11 @@ async function handleContact(request, env) {
   const from = (env.CONTACT_FROM ?? '').trim();
   if (!to || !from) return json({ error: 'config' }, 500);
 
-  const preview = message.replace(/\s+/g, ' ').slice(0, 60);
   const raw = buildMessage({
     from: { email: from, name: 'Formularz Stilo' },
     to,
     replyTo: email,
-    subject: `[Stilo] ${topic}: ${preview}`,
+    subject: 'Nowa wiadomość z formularza',
     text: [`Temat: ${topic}`, `Od: ${email}`, `Kraj: ${request.cf?.country ?? '—'}`, '', message].join('\n'),
   });
   try {
