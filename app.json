@@ -10,7 +10,6 @@
     "ios": {
       "icon": "./assets/expo.icon",
       "bundleIdentifier": "com.zaza.stilo",
-      "googleServicesFile": "./GoogleService-Info.plist",
       "buildNumber": "3",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
@@ -42,17 +41,7 @@
       ],
       "expo-sqlite",
       "expo-notifications",
-      "@react-native-firebase/app",
-      "./plugins/with-script-sandboxing-disabled",
-      [
-        "expo-build-properties",
-        {
-          "ios": {
-            "useFrameworks": "dynamic"
-          }
-        }
-      ],
-      "@react-native-firebase/analytics"
+      "./plugins/with-script-sandboxing-disabled"
     ],
     "experiments": {
       "typedRoutes": true,

@@ -6,12 +6,12 @@ import { CONTACT_EMAIL } from '@/lib/contact';
 
 /** Who is responsible for the app and how to reach them. */
 const ADMINISTRATOR = 'Jakub Górzny';
-const UPDATED_AT = '27 listopada 2026';
+const UPDATED_AT = '1 grudnia 2026';
 
 const SECTIONS: [title: string, body: string][] = [
   [
     'W skrócie',
-    'Stilo nie ma kont użytkowników ani reklam. Twoje portfele, transakcje i dywidendy są zapisane tylko na Twoim urządzeniu i nigdzie nie są wysyłane. Jedyne, co zbieramy, to anonimowe statystyki użycia aplikacji (Firebase Analytics), które pomagają nam ją ulepszać. Nie sprzedajemy ani nie udostępniamy Twoich danych.',
+    'Stilo nie ma kont użytkowników ani reklam. Twoje portfele, transakcje i dywidendy są zapisane tylko na Twoim urządzeniu i nigdzie nie są wysyłane. Jedyne, co zbieramy, to anonimowe statystyki użycia aplikacji (Aptabase, serwery w Unii Europejskiej), które pomagają nam ją ulepszać. Nie sprzedajemy ani nie udostępniamy Twoich danych.',
   ],
   [
     'Kto odpowiada za aplikację',
@@ -35,7 +35,7 @@ const SECTIONS: [title: string, body: string][] = [
   ],
   [
     'Usługi zewnętrzne',
-    'Jak przy każdym połączeniu z internetem, Yahoo Finance, Brandfetch i Google (Firebase) widzą adres IP Twojego urządzenia oraz informacje techniczne zapytania. Przetwarzają je zgodnie z własnymi politykami prywatności.',
+    'Jak przy każdym połączeniu z internetem, Yahoo Finance, Brandfetch i Aptabase widzą adres IP Twojego urządzenia oraz informacje techniczne zapytania. Przetwarzają je zgodnie z własnymi politykami prywatności.',
   ],
   [
     'Kopie zapasowe',
@@ -46,8 +46,8 @@ const SECTIONS: [title: string, body: string][] = [
     'Powiadomienia o wypłatach dywidend i celu dywidendowym są planowane na urządzeniu. Nie korzystamy z serwera powiadomień. Możesz je wyłączyć w Ustawieniach aplikacji lub systemu.',
   ],
   [
-    'Statystyki użycia (Firebase Analytics)',
-    'Korzystamy z Firebase Analytics firmy Google, aby wiedzieć, jak aplikacja jest używana: które ekrany są otwierane, jak długo trwają sesje, na jakich urządzeniach i wersjach systemu działa aplikacja oraz z jakiego kraju lub regionu (ustalanego w przybliżeniu na podstawie adresu IP). Każda instalacja ma losowy identyfikator Firebase, niepowiązany z Twoim imieniem, adresem e-mail ani kontem.\n\nDo statystyk nie trafiają Twoje portfele, transakcje, kwoty ani nazwy walorów. Nie używamy identyfikatora reklamowego (IDFA), nie śledzimy Cię w innych aplikacjach i nie wyświetlamy reklam.\n\nPodstawą przetwarzania jest nasz prawnie uzasadniony interes – rozwój i poprawa aplikacji. Google może przetwarzać te dane także poza Europejskim Obszarem Gospodarczym, na zasadach przewidzianych w RODO (m.in. standardowe klauzule umowne, EU-US Data Privacy Framework). Statystyki są przechowywane przez okres ustawiony w Firebase, nie dłużej niż 14 miesięcy.\n\nMożesz w każdej chwili wyłączyć statystyki w Ustawieniach aplikacji („Udostępniaj statystyki użycia”).',
+    'Statystyki użycia (Aptabase)',
+    'Korzystamy z Aptabase – otwartoźródłowego narzędzia do anonimowych statystyk z serwerami w Unii Europejskiej (Niemcy) – aby wiedzieć, jak aplikacja jest używana: które ekrany są otwierane i z których funkcji korzystasz, a także jaka jest wersja aplikacji i systemu, model urządzenia, język oraz przybliżony kraj. Aptabase nie używa identyfikatorów urządzenia ani plików cookie, więc statystyk nie da się powiązać z Twoją osobą.\n\nDo statystyk nie trafiają Twoje portfele, transakcje, kwoty ani nazwy walorów. Nie używamy identyfikatora reklamowego (IDFA), nie śledzimy Cię w innych aplikacjach i nie wyświetlamy reklam.\n\nPodstawą przetwarzania jest nasz prawnie uzasadniony interes – rozwój i poprawa aplikacji. Statystyki są przechowywane w Unii Europejskiej.\n\nMożesz w każdej chwili wyłączyć statystyki w Ustawieniach aplikacji („Udostępniaj statystyki użycia”).',
   ],
   [
     'Usunięcie danych',

@@ -16,9 +16,3 @@
 [PolyForm Strict 1.0.0](LICENSE) © Jakub Górzny
 
 </div>
-
-# Roadmap
-
-- [X] Stilo for iOS
-- [ ] Stilo for Android
-- [ ] Stilo for Web
